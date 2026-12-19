@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#100918;
+ color:#f8eaf5;
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(ellipse at 15% 15%,#63265a66,transparent 45%),
+ radial-gradient(ellipse at 85% 85%,#681b3855,transparent 45%);
+ pointer-events:none;
+ z-index:-1;
+}
+
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{position:absolute;color:#dcb4ed;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.6)}}
+
+section{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:35px 22px;
+}
+
+.date{
+ letter-spacing:5px;
+ font-size:11px;
+ color:#d5a5df;
+}
+
+h1{
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(55px,13vw,90px);
+ font-weight:normal;
+ color:#e7c2ef;
+ margin:22px 0;
+ text-shadow:0 0 35px #a34aaf66;
+}
+
+.subtitle{color:#d5bdde;font-size:13px;letter-spacing:1px}
+
+.heart{
+ font-size:38px;
+ color:#e75b78;
+ margin:25px;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{50%{transform:scale(1.2)}}
+
+.envelope{
+ position:relative;
+ width:230px;
+ height:150px;
+ margin:35px auto 10px;
+ background:#632c58;
+ border-radius:5px;
+ cursor:pointer;
+ box-shadow:0 10px 40px #0008;
+ transition:.4s;
+}
+
+.envelope:hover{transform:translateY(-6px)}
+
+.envelope:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ border-left:115px solid transparent;
+ border-right:115px solid transparent;
+ border-top:85px solid #88416d;
+}
+
+.seal{
+ position:absolute;
+ top:58px;
+ left:94px;
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ background:#b72f50;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+ box-shadow:0 2px 10px #0006;
+ z-index:2;
+}
+
+.hint{font-size:11px;color:#c9a9d2;margin-top:18px}
+
+button{
+ border:1px solid #a968a1;
+ background:linear-gradient(135deg,#673c7d,#902c4e);
+ color:white;
+ padding:15px 25px;
+ border-radius:30px;
+ cursor:pointer;
+ font-size:12px;
+ letter-spacing:1px;
+ margin:18px 0;
+ transition:.3s;
+}
+
+button:hover{transform:translateY(-3px);box-shadow:0 5px 25px #a52c6555}
+
+#letter{
+ display:none;
+ min-height:100vh;
+ padding:70px 20px;
+}
+
+.paper{
+ width:100%;
+ max-width:650px;
+ background:linear-gradient(145deg,#261a30,#321923);
+ border:1px solid #a36a9566;
+ padding:35px 25px;
+ border-radius:18px;
+ box-shadow:0 15px 60px #0007;
+ text-align:left;
+ animation:appear 1s;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.paper h2{
+ font-family:'Great Vibes',cursive;
+ font-size:45px;
+ color:#e8b9ed;
+ text-align:center;
+ font-weight:normal;
+ margin-bottom:30px;
+}
+
+.letter-text{
+ font-family:'Cormorant Garamond',serif;
+ font-size:18px;
+ line-height:1.9;
+ color:#f0e2ed;
+}
+
+.letter-text p{margin-bottom:22px}
+
+.divider{
+ width:65px;
+ height:1px;
+ background:#c17caf;
+ margin:30px auto;
+}
+
+.signature{
+ font-family:'Great Vibes',cursive;
+ color:#ef91b2;
+ font-size:38px;
+ text-align:center;
+ margin-top:35px;
+}
+
+.extra{
+ display:none;
+ width:100%;
+ max-width:550px;
+ margin:35px auto;
+ padding:30px 22px;
+ background:#28172d;
+ border:1px solid #a65d9166;
+ border-radius:18px;
+ animation:appear 1s;
+}
+
+.extra h2{
+ font-family:'Great Vibes',cursive;
+ color:#e8b9ed;
+ font-size:38px;
+ font-weight:normal;
+ margin-bottom:15px;
+}
+
+.extra p{font-size:14px;line-height:2;color:#e5d3e8}
+
+#finalMessage{
+ display:none;
+ font-family:'Great Vibes',cursive;
+ font-size:35px;
+ color:#ef9cbd;
+ margin:25px auto;
+ animation:appear 1s;
+}
+
+footer{
+ text-align:center;
+ padding:35px 15px;
+ color:#a98bb2;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+#hearts{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:5;
+}
+
+.floating{
+ position:absolute;
+ bottom:-30px;
+ font-size:22px;
+ animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+
+@media(max-width:450px){
+ .paper{padding:27px 19px}
+ .letter-text{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="hearts"></div>
+
+<section id="home">
+ <div class="date">27 · 12 · 2026</div>
+ <h1>Happy Birthday</h1>
+ <div class="subtitle">A little something made with love</div>
+ <div class="heart">♥</div>
+
+ <div class="date">TO MY FAVORITE PERSON</div>
+
+ <div class="envelope" onclick="openLetter()">
+  <div class="seal">♥</div>
+ </div>
+
+ <div class="hint">A letter is waiting for you...</div>
+ <button onclick="openLetter()">OPEN YOUR LETTER ♡</button>
+</section>
+
+<section id="letter">
+
+ <div class="paper">
+  <h2>For my Baby</h2>
+  <div class="divider"></div>
+
+  <div class="letter-text">
+
+   <p>Hey Baby,</p>
+
+   <p>Alles, alles Gute zum 17. Geburtstag! ❤️❤️ Heute ist dein ganz besonderer Tag und ich hoffe wirklich, dass du ihn genießen kannst und ganz viel Glück, Liebe und Freude erlebst. Heute geht es nur um dich und darum, wie besonders du bist und wie viel du mir bedeutest.</p>
+
+   <p>Wenn ich an all die Momente denke, die wir gemeinsam erlebt haben, wird mir immer wieder bewusst, wie glücklich ich mich schätzen kann, dich in meinem Leben zu haben. Jeder einzelne Moment mit dir ist auf seine eigene Art besonders. Egal, ob wir zusammen gelacht, geredet, Blödsinn gemacht oder auch mal gestritten haben, all diese Augenblicke bedeuten mir unglaublich viel. Ich möchte keinen einzigen dieser Momente missen.</p>
+
+   <p>Du bist einer der schönsten Menschen, die ich jemals kennenlernen durfte. Und damit meine ich nicht nur dein Äußeres, sondern vor allem den Menschen, der du bist. Deine Art, dein Charakter und die vielen kleinen Dinge, die dich ausmachen, sind etwas ganz Besonderes. Ich hoffe, du weißt, wie wertvoll du bist und wie viel du den Menschen bedeutest, die dich lieben. Vor allem aber hoffe ich, dass du dich selbst manchmal mit den Augen sehen kannst, mit denen ich dich sehe.</p>
+
+   <p>Jetzt beginnt für dich ein neues Lebensjahr und ich wünsche dir von ganzem Herzen, dass all deine Träume und Wünsche irgendwann in Erfüllung gehen. Dass du niemals aufhörst, an dich selbst zu glauben, dass du immer einen Grund zum Lächeln hast und dass dich das Leben mit ganz vielen wunderschönen Momenten überrascht. Mögest du von Liebe, Glück und Menschen umgeben sein, die dich genauso schätzen, wie du es verdienst. Ich wünsche dir, dass du auch an schwierigen Tagen nie vergisst, wie viel Schönes noch vor dir liegt.</p>
+
+   <p>Ich möchte, dass du weißt, dass ich unglaublich dankbar bin, dich an meiner Seite zu haben. Du bist für mich so viel mehr als nur irgendein Mensch. Du bist mein Engel, jemand, der mein Leben auf eine ganz besondere Weise bereichert und mir immer wieder zeigt, wie schön es ist, einen Menschen gefunden zu haben, der einem so viel bedeutet.</p>
+
+   <p>Ich freue mich auf all die weiteren Erinnerungen, die wir noch gemeinsam sammeln werden. Auf jedes weitere Lachen, auf jedes Gespräch, auf all die kleinen und großen Augenblicke und auf alles, was noch vor uns liegt. Ich hoffe, dass wir noch unzählige Geburtstage miteinander erleben und ich dir jedes Jahr aufs Neue sagen darf, wie besonders du für mich bist.</p>
+
+   <p>Bitte bleib genauso, wie du bist, denn genau so bist du wundervoll. Vergiss niemals, dass du geliebt wirst und dass du einen ganz besonderen Platz in meinem Herzen hast. Und egal, was das Leben noch für dich bereithält, ich hoffe, dass du immer deinen Weg findest und niemals vergisst, wie viel du wert bist.</p>
+
+   <p>Also noch einmal alles, alles Gute zum 17. Geburtstag, mein Baby! Ich hoffe, dein neues Lebensjahr wird voller wunderschöner Erlebnisse, Liebe, Glück und unvergesslicher Momente sein. Danke, dass es dich gibt und dass ich dich kennenlernen durfte. Ich bin unglaublich froh, dich in meinem Leben zu haben.</p>
+
+   <p>Ich liebe dich über alles, mein Baby. ❤️❤️❤️❤️❤️</p>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="signature">Forever yours ❤️</div>
+ </div>
+
+ <div style="text-align:center;margin-top:30px">
+  <button onclick="showExtra()">THERE'S MORE FOR YOU ♡</button>
+ </div>
+
+ <div class="extra" id="extra1">
+  <h2>One little promise...</h2>
+  <p>
+   Ich kann dir nicht versprechen, dass jeder Tag perfekt sein wird.
+   Aber ich hoffe, dass wir noch ganz viele schöne Erinnerungen
+   miteinander schaffen, gemeinsam lachen und füreinander da sein
+   können. Ich freue mich auf alles, was noch kommt. ❤️
+  </p>
+
+  <button onclick="showSecret()">ONE LAST SURPRISE ♡</button>
+ </div>
+
+ <div class="extra" id="extra2">
+  <h2>Just remember...</h2>
+  <p>
+   Egal, wie viele Kilometer zwischen uns liegen:
+   Du bist ein Mensch, der mir unglaublich viel bedeutet.
+   Ich bin froh, dass es dich gibt.
+   Und heute hoffe ich einfach, dass du dich genauso besonders
+   fühlst, wie du für mich bist. 💜
+  </p>
+
+  <div id="finalMessage">
+   I love you endlessly. ❤️
+  </div>
+
+  <button onclick="celebrate()">CLICK FOR A LITTLE LOVE</button>
+ </div>
+
+</section>
+
+<footer>
+ MADE WITH LOVE · JUST FOR YOU ♥
+</footer>
+
+<script>
+const stars=document.getElementById("stars");
+
+for(let i=0;i<55;i++){
+ const s=document.createElement("span");
+ s.className="star";
+ s.textContent="✦";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.fontSize=(7+Math.random()*12)+"px";
+ s.style.animationDelay=Math.random()*4+"s";
+ stars.appendChild(s);
+}
+
+function openLetter(){
+ document.getElementById("home").style.display="none";
+ document.getElementById("letter").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showExtra(){
+ const e=document.getElementById("extra1");
+ e.style.display="block";
+ e.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function showSecret(){
+ const e=document.getElementById("extra2");
+ e.style.display="block";
+ e.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function celebrate(){
+ document.getElementById("finalMessage").style.display="block";
+
+ for(let i=0;i<45;i++){
+  const h=document.createElement("div");
+  h.className="floating";
+  h.textContent=["❤️","💜","♥","✨"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDelay=Math.random()*2+"s";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+ }
+}
+</script>
+
+</body>
+</html>
